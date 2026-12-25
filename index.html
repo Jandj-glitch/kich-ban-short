@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kịch Bản Short — Hook, Twist, CTA trong 8/15/30 giây</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef2ff;color:#1e1b4b}
+.wrap{max-width:1080px;margin:auto;padding:24px}h1{margin:0 0 6px;font-size:32px}.sub{color:#475569;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #c7d2fe;border-radius:18px;padding:18px;box-shadow:0 8px 30px #0001}
+label{display:block;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:430px;line-height:1.6;white-space:pre-wrap}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:999px;padding:11px 18px;font-weight:750;cursor:pointer;background:#4f46e5;color:#fff;margin:14px 8px 0 0}
+button.alt{background:#1e293b}button.ghost{background:#e0e7ff;color:#3730a3}.hint{font-size:13px;color:#64748b;line-height:1.5}
+.badge{display:inline-block;background:#e0e7ff;color:#3730a3;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+</style></head><body><main class="wrap">
+<span class="badge">Miễn phí • TikTok / Reels / Shorts • Không cần đăng nhập</span>
+<h1>⚡ Kịch Bản Short</h1><p class="sub">Sinh kịch bản video ngắn 8 / 15 / 30 giây theo công thức Hook → Twist → CTA, kèm shot list, chữ trên màn hình, SFX, caption và hashtag.</p>
+<div class="grid"><section class="card">
+<label>Chủ đề / sản phẩm *</label><input id="topic" value="trà sữa trân châu đường đen">
+<div class="row"><div><label>Thời lượng</label><select id="duration"><option value="8">8 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></div>
+<div><label>Mục tiêu</label><select id="goal"><option>Bán hàng</option><option>Kéo follow</option><option>Giải trí viral</option><option>Giới thiệu shop</option></select></div></div>
+<div class="row"><div><label>Giọng văn</label><select id="tone"><option>Hài tỉnh bơ</option><option>Thân thiện</option><option>Sang chảnh</option><option>Chốt sale gấp</option></select></div>
+<div><label>Khán giả</label><select id="audience"><option>Giới trẻ</option><option>Dân văn phòng</option><option>Mẹ bỉm</option><option>Chủ shop nhỏ</option><option>Mọi người</option></select></div></div>
+<label>Điểm bán hàng chính (USP)</label><input id="usp" value="trân châu nấu mới mỗi 2 tiếng, ngọt vừa, giá học sinh">
+<label>Ưu đãi / CTA</label><input id="cta" value="Mua 2 tặng 1 hôm nay — link ở bio">
+<button onclick="gen()">✨ Tạo kịch bản</button><button class="ghost" onclick="gen(true)">🎲 Đổi twist khác</button>
+<p class="hint">Quy tắc vàng: biến cố trong 0,5 giây đầu, không chào hỏi dài dòng, twist khác nhau mỗi video, kết thúc loop được về đầu để tăng xem lại.</p>
+</section>
+<section class="card"><label>Kịch bản chi tiết</label><textarea id="out"></textarea>
+<button onclick="copyOut()">📋 Copy kịch bản</button><button class="alt" onclick="downloadTxt()">⬇ Tải .txt</button>
+<p class="hint" id="msg"></p></section></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const twists=[
+ t=>`Một phiên bản khổng lồ của ${t} lăn/bay vào khung hình, nhân vật tỉnh bơ né đúng một bước.`,
+ t=>`${t} tự nhân bản thành 10 cái xếp hàng, nhân vật chọn cái cuối cùng như không có gì xảy ra.`,
+ t=>`Cả thế giới rung chuyển vì ${t}, riêng nhân vật vẫn ngồi yên, biểu cảm không đổi.`,
+ t=>`${t} đuổi theo nhân vật khắp nơi, đến cuối nhân vật quay lại… dùng luôn nó.`,
+ t=>`Mọi người hoảng loạn vì ${t}, nhân vật bình tĩnh xử lý trong một động tác duy nhất.`];
+let twistIdx=0;
+function seg(d){
+ if(d===8)return[["0,0–0,5s","HOOK — biến cố ập vào ngay khung đầu, không intro"],["0,5–5,5s","TWIST — leo thang hài, nhân vật vẫn tỉnh bơ"],["5,5–8,0s","CTA + LOOP — giơ sản phẩm, khung cuối khớp khung đầu"]];
+ if(d===15)return[["0,0–1,0s","HOOK — câu hỏi/biến cố gây tò mò"],["1,0–6,0s","VẤN ĐỀ — nỗi đau khán giả gặp mỗi ngày"],["6,0–11,0s","TWIST/GIẢI PHÁP — sản phẩm xuất hiện xử lý gọn"],["11,0–15,0s","CTA — ưu đãi + kêu gọi hành động"]];
+ return[["0,0–2,0s","HOOK — biến cố + hứa hẹn kết quả"],["2,0–10,0s","VẤN ĐỀ — phóng đại nỗi đau cho hài"],["10,0–20,0s","GIẢI PHÁP — demo sản phẩm 2–3 góc quay"],["20,0–26,0s","BẰNG CHỨNG — trước/sau, phản ứng người dùng"],["26,0–30,0s","CTA — ưu đãi, hạn chót, link bio"]];
+}
+function gen(next){
+ if(next)twistIdx=(twistIdx+1)%twists.length;
+ const topic=$("topic").value.trim()||"sản phẩm",d=+$("duration").value;
+ const lines=seg(d).map(s=>`[${s[0]}] ${s[1]}`).join("\n");
+ $("out").value=
+`🎬 KỊCH BẢN SHORT ${d} GIÂY — ${topic.toUpperCase()}\nMục tiêu: ${$("goal").value} | Giọng: ${$("tone").value} | Khán giả: ${$("audience").value}\n\n`+
+`⏱ TIMELINE\n${lines}\n\n`+
+`🌀 TWIST CHÍNH\n${twists[twistIdx](topic)}\n\n`+
+`🎥 SHOT LIST\n1. Cận cảnh biến cố (hook) — quay dọc 9:16, sản phẩm rõ nét.\n2. Trung cảnh nhân vật tỉnh bơ, giữ một biểu cảm xuyên suốt.\n3. Cận sản phẩm: ${$("usp").value}.\n4. Khung kết: sản phẩm + CTA, đứng yên 0,5s cho dễ loop.\n\n`+
+`🔤 CHỮ TRÊN MÀN HÌNH (thêm ở CapCut)\n• Đầu: "Đợi đã… cái gì vậy?"\n• Giữa: "${$("usp").value}"\n• Cuối: "${$("cta").value}"\n\n`+
+`🔊 ÂM THANH\nSFX đúng nhịp biến cố (whoosh/pop), nhạc nền nhẹ, không thoại nếu muốn đánh khán giả toàn cầu.\n\n`+
+`📝 CAPTION\n${topic} mà làm vậy ai chịu nổi 😶 ${$("cta").value}\n#shorts #viral #${topic.replace(/\s+/g,"")} #shopnho #chibitinhbo`;
+ $("msg").textContent="Đã tạo kịch bản "+d+" giây. Bấm “Đổi twist khác” để lấy ý mới.";
+}
+async function copyOut(){await navigator.clipboard.writeText($("out").value);$("msg").textContent="Đã copy kịch bản!";}
+function downloadTxt(){const b=new Blob([$("out").value],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kich-ban-short.txt";a.click();}
+gen();
+</script></body></html>
